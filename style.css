@@ -7,6 +7,16 @@ body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+input {
+	padding: 15px;
+	border-radius: 15px;
+	color: white;
+	background-color: #1c1c1c;
+	border: 1px solid #3c3c3c;
+	text-align: center;
 }
 
 .card {
