@@ -7,23 +7,36 @@
 	</head>
 	<body>
 		<div class="card">
-			<input type="file" id="file" accept="audio/*" />
+			<div class="cardTop">
+				<div>
+					<input type="file" id="file" accept="audio/*" />
 
-			<input
-				type="text"
-				id="color"
-				placeholder="enter color"
-				value="#ffffff"
-			/>
-			<div>
-				<input type="checkbox" id="amplitude" value="false" />
-				<label for="amplitude">Amplitude-meter</label>
+					<input
+						type="text"
+						id="color"
+						placeholder="enter color"
+						value="#ffffff"
+					/>
+					<div>
+						<input type="checkbox" id="amplitude" value="false" />
+						<label for="amplitude">Amplitude-meter</label>
+					</div>
+				</div>
+				<div class="songInfoContainer">
+					<div style="display: flex; flex-direction: column">
+						<span id="name"></span>
+						<span id="artist"></span>
+						<span id="album"></span>
+						<span id="year"></span>
+					</div>
+					<img id="cover" />
+				</div>
 			</div>
 			<span>Visualizer</span>
 			<canvas id="canvas" width="800" height="300"></canvas>
 			<audio id="audio" controls></audio>
 		</div>
-
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
 		<script src="script.js"></script>
 	</body>
 </html>

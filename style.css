@@ -30,6 +30,28 @@ input {
 	gap: 12px;
 }
 
+.cardTop {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	width: 100%;
+	align-items: center;
+}
+
+.cardTop > :first-child {
+	justify-self: start;
+}
+
+.cardTop > :last-child {
+	justify-self: end;
+}
+
+.songInfoContainer {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
 #canvas {
 	padding: 12px;
 	border: 1px solid #3c3c3c;
@@ -41,4 +63,10 @@ input {
 	width: 100%;
 	border-radius: 15px;
 	border: 1px solid #2c2c2c;
+}
+
+#cover {
+	max-width: 100px;
+	max-height: 100px;
+	border-radius: 15px;
 }

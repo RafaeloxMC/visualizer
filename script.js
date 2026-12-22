@@ -5,11 +5,18 @@ const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 const amplitude = document.getElementById("amplitude");
 const color = document.getElementById("color");
 
+const nameElement = document.getElementById("name");
+const artistElement = document.getElementById("artist");
+const albumElement = document.getElementById("album");
+const yearElement = document.getElementById("year");
+const coverElement = document.getElementById("cover");
+
 file.onchange = () => {
 	// makes the function run whenever you upload a file
 	if (!file.files.length) return; // only run if a file was selected
 
 	audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+	updateAudioStats();
 };
 
 amplitude.onchange = () => {
@@ -62,4 +69,27 @@ function draw() {
 		ctx.fillRect(i * barWidth, canvas.height - height, barWidth, height); // create one bar!
 	}
 	requestAnimationFrame(draw);
+}
+
+function updateAudioStats() {
+	jsmediatags.read(file.files[0], {
+		onError: console.error,
+		onSuccess: ({ tags }) => {
+			const { title = "", artist = "", album = "", picture } = tags;
+			const year = tags.year || tags.TDRC?.data || "";
+			const cover = picture
+				? URL.createObjectURL(
+						new Blob([new Uint8Array(picture.data)], {
+							type: picture.format,
+						}),
+					)
+				: "";
+			console.log({ title, artist, album, year, cover });
+			nameElement.textContent = title;
+			artistElement.textContent = artist;
+			albumElement.textContent = album;
+			yearElement.textContent = year;
+			coverElement.src = cover;
+		},
+	});
 }
