@@ -50,6 +50,8 @@ function draw() {
 	for (let i = 0; i < data.length; i++) {
 		// loop through all frequencies in our data
 		const height = data[i];
+		if (document.getElementById("amplitude").checked)
+			ctx.fillStyle = `rgb(${height}, ${255 - height}, 0)`;
 
 		ctx.fillRect(i * barWidth, canvas.height - height, barWidth, height); // create one bar!
 	}

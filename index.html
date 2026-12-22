@@ -9,7 +9,15 @@
 		<div class="card">
 			<input type="file" id="file" accept="audio/*" />
 
-			<input type="text" id="color" placeholder="enter color" />
+			<div>
+				<input
+					type="text"
+					id="color"
+					placeholder="enter color"
+					value="#ffffff"
+				/>
+				<input type="checkbox" id="amplitude" value="false" />
+			</div>
 			<span>Visualizer</span>
 			<canvas id="canvas" width="800" height="300"></canvas>
 			<audio id="audio" controls></audio>
