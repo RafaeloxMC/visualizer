@@ -2,12 +2,18 @@ const file = document.getElementById("file"); // file uploader
 const audio = document.getElementById("audio"); // you play audio through this
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+const amplitude = document.getElementById("amplitude");
+const color = document.getElementById("color");
 
 file.onchange = () => {
 	// makes the function run whenever you upload a file
 	if (!file.files.length) return; // only run if a file was selected
 
 	audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+};
+
+amplitude.onchange = () => {
+	color.disabled = amplitude.checked;
 };
 
 let audioCtx; // lets us interact with the browser's audio
@@ -45,7 +51,7 @@ function draw() {
 
 	const barWidth = canvas.width / data.length; // define a bar width
 
-	ctx.fillStyle = document.getElementById("color").value;
+	ctx.fillStyle = color.value;
 
 	for (let i = 0; i < data.length; i++) {
 		// loop through all frequencies in our data
